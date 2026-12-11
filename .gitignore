@@ -1,0 +1,14 @@
+# Configuração local com senhas
+conf/application.local.conf
+
+# Gerados pelo Play
+tmp/
+logs/
+precompiled/
+test-result/
+server.pid
+/data/
+
+# IDE
+.idea/
+*.iml

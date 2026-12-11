@@ -1,0 +1,4 @@
+# Dependências do Play. A biblioteca externa (só o mysql-connector-j) fica na pasta lib/
+# e não é resolvida por aqui (ver README), para o projeto subir mesmo sem acesso ao Maven Central.
+require:
+    - play

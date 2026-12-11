@@ -1,0 +1,55 @@
+# Rotas do Nivora (Play 1.5.3). As de maior prioridade vêm primeiro.
+# ~~~~
+
+# ---- Páginas HTML (servidas por controller para receberem os cabeçalhos de segurança, como a CSP) ----
+GET     /                                       Paginas.inicio
+GET     /index.html                             Paginas.inicio
+GET     /pages/{<[a-z]+>nome}.html              Paginas.pagina
+
+# ---- Arquivos estáticos do frontend (mesmos caminhos do projeto Spring: /js, /css, /assets, /data) ----
+# API (JSON). As rotas específicas vêm primeiro; as duas últimas respondem 404/405/401/403 em JSON.
+GET     /api/auth/csrf                          AuthApi.csrf
+POST    /api/auth/cadastro                      AuthApi.cadastro
+POST    /api/auth/login                         AuthApi.login
+POST    /api/auth/logout                        AuthApi.logout
+GET     /api/auth/me                            AuthApi.me
+GET     /api/perfil                             PerfilApi.obter
+PUT     /api/perfil                             PerfilApi.atualizar
+GET     /api/cursos                             CatalogoApi.cursos
+GET     /api/instituicoes                       CatalogoApi.instituicoes
+POST    /api/personalizacao/prioridades         PersonalizacaoApi.prioridades
+POST    /api/plano/semanal                      PlanoApi.semanal
+GET     /api/questoes/catalogo                  QuestaoApi.catalogo
+POST    /api/questoes/praticar                  QuestaoApi.praticar
+GET     /api/questoes/revisao                   QuestaoApi.revisao
+POST    /api/questoes/{<[^/]+>id}/responder     QuestaoApi.responder
+POST    /api/simulados                          SimuladoApi.criar
+GET     /api/simulados                          SimuladoApi.historico
+GET     /api/simulados/{<[^/]+>id}              SimuladoApi.buscar
+POST    /api/simulados/{<[^/]+>id}/questoes/{<[^/]+>questaoId}/responder  SimuladoApi.responder
+POST    /api/simulados/{<[^/]+>id}/finalizar    SimuladoApi.finalizar
+GET     /api/desempenho                         DesempenhoApi.resumo
+GET     /api/redacao/temas                      RedacaoApi.temas
+POST    /api/redacao                            RedacaoApi.salvar
+GET     /api/redacao                            RedacaoApi.historico
+GET     /api/redacao/{<[^/]+>id}                RedacaoApi.buscar
+GET     /api/admin/metricas                     MetricasApi.resumo
+POST    /api/admin/questoes                     QuestaoAdminApi.criar
+DELETE  /api/admin/questoes/{<[^/]+>id}         QuestaoAdminApi.desativar
+*       /api/admin/{<.*>caminho}                ApiAdminRota.naoEncontrado
+*       /api/{<.*>caminho}                      Api.naoEncontrado
+
+GET     /js/                                    staticDir:public/js
+GET     /css/                                   staticDir:public/css
+GET     /assets/                                staticDir:public/assets
+GET     /data/                                  staticDir:public/data
+
+# Ignore favicon requests
+GET     /favicon.ico                            404
+
+# Rota padrão do Play (/public/): mantida do projeto inicial
+GET     /public/                                staticDir:public
+
+# ATENÇÃO: a rota "catch all" (*  /{controller}/{action}) foi REMOVIDA de propósito.
+# Ela publicaria qualquer método público de qualquer controller, inclusive por POST, e o Nivora
+# só deve expor as rotas listadas aqui.

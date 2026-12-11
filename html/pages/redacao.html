@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redação — Nivora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo">Nivora</a>
+    <nav class="main-nav app-nav">
+      <a href="/pages/dashboard.html">Dashboard</a>
+      <a href="/pages/plano.html">Meu Plano</a>
+      <a href="/pages/assuntos.html">Assuntos</a>
+      <a href="/pages/treinar.html">Treinar</a>
+      <a href="/pages/desempenho.html">Desempenho</a>
+      <a href="/pages/redacao.html">Redação</a>
+      <a href="/pages/metas.html">Metas</a>
+      <a href="/pages/configuracoes.html">Configurações</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" aria-label="Alternar tema claro/escuro">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="container page">
+  <h1 class="section-title">Redação</h1>
+
+  <section class="redacao-secao">
+    <h2>Tema para praticar</h2>
+    <div class="resultado-card">
+      <p id="temaAtual"></p>
+      <p class="hint" id="origemTema"></p>
+      <button class="btn btn-outline btn-sm" id="btnNovoTema">Sortear outro tema</button>
+    </div>
+  </section>
+
+  <section class="redacao-secao">
+    <h2>Estrutura da redação ENEM</h2>
+    <div class="estrutura-grid">
+      <div class="estrutura-card"><h3>Introdução</h3><p class="hint">Apresente o tema e a tese que você vai defender.</p></div>
+      <div class="estrutura-card"><h3>Desenvolvimento</h3><p class="hint">Dois parágrafos com argumentos, dados e repertório sociocultural.</p></div>
+      <div class="estrutura-card"><h3>Conclusão</h3><p class="hint">Retome a tese e proponha uma intervenção concreta.</p></div>
+    </div>
+  </section>
+
+  <section class="redacao-secao">
+    <h2>Escreva sua redação</h2>
+    <textarea id="editorRedacao" class="redacao-textarea" maxlength="8000" placeholder="Comece a escrever aqui..."></textarea>
+    <div class="redacao-footer"><span class="hint" id="contadorPalavras">0 palavras</span></div>
+  </section>
+
+  <section class="redacao-secao">
+    <h2>Sua autoavaliação (opcional)</h2>
+    <p class="hint">O Nivora não corrige o conteúdo da sua redação. Se quiser, dê a você mesmo uma nota de 0 a 200 em cada competência (use a cartilha oficial do INEP como guia) para acompanhar sua evolução. Preencha as cinco ou nenhuma.</p>
+    <div class="option-list" id="autoavaliacao">
+      <label class="option-card"><span>C1 — Domínio da norma culta</span>
+        <select class="comp" data-i="0"><option value="">—</option><option value="0">0</option><option value="40">40</option><option value="80">80</option><option value="120">120</option><option value="160">160</option><option value="200">200</option></select></label>
+      <label class="option-card"><span>C2 — Compreensão da proposta e do tema</span>
+        <select class="comp" data-i="1"><option value="">—</option><option value="0">0</option><option value="40">40</option><option value="80">80</option><option value="120">120</option><option value="160">160</option><option value="200">200</option></select></label>
+      <label class="option-card"><span>C3 — Seleção e organização de argumentos</span>
+        <select class="comp" data-i="2"><option value="">—</option><option value="0">0</option><option value="40">40</option><option value="80">80</option><option value="120">120</option><option value="160">160</option><option value="200">200</option></select></label>
+      <label class="option-card"><span>C4 — Coesão e coerência textual</span>
+        <select class="comp" data-i="3"><option value="">—</option><option value="0">0</option><option value="40">40</option><option value="80">80</option><option value="120">120</option><option value="160">160</option><option value="200">200</option></select></label>
+      <label class="option-card"><span>C5 — Proposta de intervenção</span>
+        <select class="comp" data-i="4"><option value="">—</option><option value="0">0</option><option value="40">40</option><option value="80">80</option><option value="120">120</option><option value="160">160</option><option value="200">200</option></select></label>
+    </div>
+    <div class="redacao-footer"><span></span><button class="btn btn-primary" id="btnSalvar">Salvar redação</button></div>
+    <div id="avaliacaoResultado"></div>
+  </section>
+
+  <section class="redacao-secao">
+    <h2>Suas redações</h2>
+    <div id="historicoRedacoes"></div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <a href="/pages/dashboard.html"><span>🏠</span>Dashboard</a>
+  <a href="/pages/plano.html"><span>🗓️</span>Plano</a>
+  <a href="/pages/assuntos.html"><span>📚</span>Assuntos</a>
+  <a href="/pages/treinar.html"><span>✍️</span>Treinar</a>
+  <a href="/pages/desempenho.html"><span>📊</span>Desempenho</a>
+  <a href="/pages/redacao.html" class="active"><span>📝</span>Redação</a>
+  <a href="/pages/metas.html"><span>🎯</span>Metas</a>
+  <a href="/pages/configuracoes.html"><span>⚙️</span>Config</a>
+</nav>
+
+<script src="/js/api.js"></script>
+<script src="/js/storage.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/redacao.js"></script>
+</body>
+</html>
